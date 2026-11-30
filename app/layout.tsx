@@ -3,6 +3,7 @@ import "./globals.css";
 import { Poppins } from "next/font/google";
 import Nav from "@/components/Nav";
 import type { ReactNode } from "react";
+import FavoriteHydration from "@/Features/Recipes/Components/FavoriteHydration";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -22,6 +23,7 @@ export default function RootLayout({
    
     >
       <body className={`${poppins.className} min-h-full flex flex-col`}>
+        <FavoriteHydration />
           <Nav/>
     
       

@@ -1,4 +1,4 @@
-import React from "react";
+import { Heart } from "lucide-react";
 
 function FavariteCard({ recipe }: any) {
   return (
@@ -20,7 +20,7 @@ function FavariteCard({ recipe }: any) {
         </p>
 
         <span className="shrink-0 text-xl text-red-500">
-          ♥
+            <Heart size={35} className="text-orange-500" />
         </span>
       </div>
 

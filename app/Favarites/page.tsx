@@ -7,13 +7,12 @@ import { Heart } from "lucide-react";
 
 function Page() {
   const favarite = useFavariteStore((state) => state.favarite);
+  const hasHydrated = useFavariteStore((state) => state.hasHydrated);
 
   return (
     <main className="min-h-screen bg-white px-5 py-12 sm:px-8 lg:px-12">
-
       <div className="mx-auto max-w-7xl">
 
-        {/* Header */}
         <div className="mb-12">
           <div className="mb-3 flex items-center gap-2 text-orange-500">
             <Heart size={19} fill="currentColor" />
@@ -31,8 +30,13 @@ function Page() {
           </p>
         </div>
 
-        {/* Favorites */}
-        {favarite.length > 0 ? (
+        {!hasHydrated ? (
+          <div className="flex min-h-[380px] items-center justify-center">
+            <p className="text-gray-500">
+              Loading favorites...
+            </p>
+          </div>
+        ) : favarite.length > 0 ? (
           <>
             <div className="mb-7 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-gray-800">
@@ -55,7 +59,6 @@ function Page() {
           </>
         ) : (
           <div className="flex min-h-[380px] flex-col items-center justify-center rounded-3xl border border-dashed border-gray-200 bg-gray-50 px-5 text-center">
-
             <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-orange-100">
               <Heart size={35} className="text-orange-500" />
             </div>
@@ -68,7 +71,6 @@ function Page() {
               You haven't saved any recipes yet.
               Explore recipes and add your favorites here!
             </p>
-
           </div>
         )}
 

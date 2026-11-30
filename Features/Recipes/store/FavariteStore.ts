@@ -4,15 +4,24 @@ import type { FavariteRecipe } from "@/type/type";
 
 type FavariteState = {
   favarite: FavariteRecipe[];
-
+ hasHydrated: boolean;
   addFavarite: (recipe: FavariteRecipe) => void;
   removeFavarite: (id: string) => void;
+    setHasHydrated: (value: boolean) => void;
 };
+
+
+
 
 export const useFavariteStore = create<FavariteState>()(
   persist(
     (set) => ({
       favarite: [],
+        hasHydrated: false,
+
+  setHasHydrated: (value) => {
+    set({ hasHydrated: value });
+  },
 
       addFavarite: ({ idMeal, strMeal, strMealThumb }) => {
         set((state) => ({
@@ -34,6 +43,16 @@ export const useFavariteStore = create<FavariteState>()(
     {
       name: "favorite-storage",
       skipHydration:true,
+       partialize: (state) => ({
+        favarite: state.favarite,
+      }),
+      onRehydrateStorage: () => (state, error) => {
+        state?.setHasHydrated(true);
+
+        if (error) {
+          console.error("Hydration failed:", error);
+        }
+      },
     }
   )
 );
