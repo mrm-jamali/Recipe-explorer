@@ -1,7 +1,13 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+} from "react";
+
 import {
   GetRecipeByCategory,
   GetRecipeByName,
@@ -21,6 +27,38 @@ function RecipeList({ selectedCategory }: CategoryProps) {
   const statusRef = useRef<HTMLDivElement>(null);
   const observerRef = useRef<HTMLDivElement>(null);
 
+  // برای تشخیص جدیدترین درخواست
+  const requestIdRef = useRef(0);
+
+  // Fetch Recipes
+  const fetchRecipes = useCallback(async () => {
+    const currentRequestId = ++requestIdRef.current;
+
+    setIsLoading(true);
+    setError(false);
+    setVisibleCount(8);
+
+    try {
+      const data =
+        selectedCategory === "All"
+          ? await GetRecipeByName("All")
+          : await GetRecipeByCategory(selectedCategory);
+
+      if (currentRequestId === requestIdRef.current) {
+        setRecipeType(data);
+      }
+    } catch {
+      if (currentRequestId === requestIdRef.current) {
+        setError(true);
+        setRecipeType([]);
+      }
+    } finally {
+      if (currentRequestId === requestIdRef.current) {
+        setIsLoading(false);
+      }
+    }
+  }, [selectedCategory]);
+
   // Scroll to Loading or Error status
   useEffect(() => {
     if (!isLoading && !error) return;
@@ -37,40 +75,12 @@ function RecipeList({ selectedCategory }: CategoryProps) {
 
   // Fetch recipes when category changes
   useEffect(() => {
-    let ignore = false;
-
-    const fetchRecipes = async () => {
-      setIsLoading(true);
-      setError(false);
-      setVisibleCount(8);
-
-      try {
-        const data =
-          selectedCategory === "All"
-            ? await GetRecipeByName("All")
-            : await GetRecipeByCategory(selectedCategory);
-
-        if (!ignore) {
-          setRecipeType(data);
-        }
-      } catch {
-        if (!ignore) {
-          setError(true);
-          setRecipeType([]);
-        }
-      } finally {
-        if (!ignore) {
-          setIsLoading(false);
-        }
-      }
-    };
-
     fetchRecipes();
 
     return () => {
-      ignore = true;
+      requestIdRef.current++;
     };
-  }, [selectedCategory]);
+  }, [fetchRecipes]);
 
   // Infinite Scroll with Intersection Observer
   useEffect(() => {
@@ -114,7 +124,7 @@ function RecipeList({ selectedCategory }: CategoryProps) {
       {isLoading ? (
         <Loading />
       ) : error ? (
-        <IsError />
+        <IsError onRetry={() => void fetchRecipes()} />
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {recipeType.slice(0, visibleCount).map((recipe) => (

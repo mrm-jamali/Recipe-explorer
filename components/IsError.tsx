@@ -3,11 +3,17 @@
 
 import { AlertCircle, Home, RefreshCw } from "lucide-react";
 import { PiChefHatFill } from "react-icons/pi";
+import { useRouter } from "next/navigation";
 
-function IsError() {
+type IsErrorProps = {
+  onRetry: () => void;
+};
+
+function IsError({ onRetry }: IsErrorProps) {
+  const router = useRouter();
+
   return (
     <div className="flex min-h-screen w-full flex-col items-center justify-center bg-white px-4 py-12">
-
       <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-2xl bg-green-50">
         <PiChefHatFill className="text-5xl text-green-600" />
       </div>
@@ -27,12 +33,18 @@ function IsError() {
       </p>
 
       <div className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
-        <button className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 font-semibold text-white transition hover:bg-green-700 active:scale-95">
+        <button
+          onClick={onRetry}
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 font-semibold text-white transition hover:bg-green-700 active:scale-95"
+        >
           <RefreshCw size={18} />
           Try Again
         </button>
 
-        <button className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-700 transition hover:border-green-300 hover:bg-green-50 active:scale-95">
+        <button
+          onClick={() => router.push("/")}
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-700 transition hover:border-green-300 hover:bg-green-50 active:scale-95"
+        >
           <Home size={18} />
           Go to Home
         </button>
@@ -41,7 +53,6 @@ function IsError() {
       <p className="mt-8 text-xs text-gray-400">
         Recipe Explorer · Fresh ideas, delicious moments
       </p>
-
     </div>
   );
 }
