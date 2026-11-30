@@ -33,6 +33,7 @@ export const useFavariteStore = create<FavariteState>()(
     }),
     {
       name: "favorite-storage",
+      skipHydration:true,
     }
   )
 );
