@@ -1,6 +1,13 @@
 import { Heart } from "lucide-react";
+import { useFavariteStore } from "../store/FavariteStore";
 
 function FavariteCard({ recipe }: any) {
+  const removeFavarite = useFavariteStore(
+  (state) => state.removeFavarite
+);
+const handleRemoveFavorite = () => {
+  removeFavarite(recipe.idMeal);
+};
   return (
     <div className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
 
@@ -19,9 +26,14 @@ function FavariteCard({ recipe }: any) {
           {recipe.strMeal}
         </p>
 
-        <span className="shrink-0 text-xl text-red-500">
-            <Heart size={35} className="text-orange-500" />
-        </span>
+   <button
+  type="button"
+  onClick={handleRemoveFavorite}
+  aria-label="Remove from favorites"
+  className="shrink-0 text-red-500 transition-transform hover:scale-110"
+>
+  <Heart size={20} fill="red" stroke="red" />
+</button>
       </div>
 
     </div>
