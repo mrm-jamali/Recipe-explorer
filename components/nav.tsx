@@ -33,7 +33,7 @@ function Nav() {
         </div>
 
         {/* Search - Hidden on mobile */}
-        <div className="hidden items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm transition focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100 sm:flex">
+        {/* <div className="hidden items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm transition focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100 sm:flex">
           <IoSearch className="text-xl text-gray-500" />
           <input
             type="text"
@@ -41,7 +41,7 @@ function Nav() {
             aria-label="Search recipes"
             className="w-40 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400 md:w-48 lg:w-64 xl:w-96"
           />
-        </div>
+        </div> */}
 
       </div>
     </nav>
