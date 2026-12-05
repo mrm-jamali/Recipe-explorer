@@ -30,6 +30,9 @@ function Nav() {
           <Link className="transition hover:text-green-600" href="/About">
             About
           </Link>
+            <Link className="transition hover:text-green-600" href="/Category">
+           Category
+          </Link>
         </div>
 
         {/* Search - Hidden on mobile */}

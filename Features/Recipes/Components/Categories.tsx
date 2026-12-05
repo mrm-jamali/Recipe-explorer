@@ -3,32 +3,26 @@ import { getCategoryList } from "../services/recipeService";
 import type { Category } from "@/type/type";
 import { useEffect, useState } from "react";
 
-type catProps={
-
+type catProps = {
   setSelectedCategory: React.Dispatch<React.SetStateAction<string>>;
-  selectedCategory:string;
+  selectedCategory: string;
+};
 
-}
-
-function Categories({ setSelectedCategory,selectedCategory}:catProps) {
-   const [categories, setCategories] = useState<Category[]>([]);
-   const [error, setError] = useState(false);
-   const [isLoading,setIsLoading]=useState(false)
- 
+function Categories({ setSelectedCategory, selectedCategory }: catProps) {
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [error, setError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-
     const fetchCategories = async () => {
       try {
-        setIsLoading(true)
-  const data = await getCategoryList();
-      setCategories(data);
-      console.log(data);
+        setIsLoading(true);
+        const data = await getCategoryList();
+        setCategories(data);
+        console.log(data);
+      } catch (error) {
+        throw error;
       }
-      catch(error) {
-throw error 
-      }
-    
     };
     fetchCategories();
   }, []);
@@ -46,13 +40,18 @@ throw error
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <button className={`rounded-full border px-6 py-3 text-sm font-medium shadow-sm transition-all duration-300 
+          <button
+            className={`rounded-full border px-6 py-3 text-sm font-medium shadow-sm transition-all duration-300 
            ${
-    selectedCategory === "All"
-      ? "border-green-600 bg-green-600 text-white"
-      : "border-gray-200 bg-white text-gray-600 hover:border-green-500 hover:text-green-600"
-  }  `} onClick={() => setSelectedCategory("All")} >All</button>
-          {  categories.map((category) => (
+             selectedCategory === "All"
+               ? "border-green-600 bg-green-600 text-white"
+               : "border-gray-200 bg-white text-gray-600 hover:border-green-500 hover:text-green-600"
+           }  `}
+            onClick={() => setSelectedCategory("All")}
+          >
+            All
+          </button>
+          {categories.map((category) => (
             <button
               key={category.idCategory}
               type="button"
